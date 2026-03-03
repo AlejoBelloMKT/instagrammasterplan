@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alejo Marketing | Instagram en 30 Días</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Public+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #faff00; /* Amarillo Neón */
+        --secondary: #2d5cf7; /* Azul Eléctrico */
+        --accent: #ff3dbc; /* Rosa Intenso */
+        --dark: #000000;
+        --white: #ffffff;
+        --border-thick: 4px solid #000000;
+      }
+
+      body {
+        font-family: "Public Sans", sans-serif;
+        background-color: var(--white);
+        color: var(--dark);
+        margin: 0;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      .price-tag {
+        font-family: "Unbounded", sans-serif;
+        text-transform: uppercase;
+        margin: 0;
+      }
+
+      /* Marquee / Cinta de texto */
+      .marquee {
+        background: var(--dark);
+        color: var(--white);
+        padding: 15px 0;
+        white-space: nowrap;
+        overflow: hidden;
+        border-bottom: var(--border-thick);
+      }
+
+      .marquee span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: marquee 20s linear infinite;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(-100%, 0);
+        }
+      }
+
+      /* Hero Section */
+      .hero {
+        background-color: var(--primary);
+        padding: 100px 20px;
+        text-align: center;
+        border-bottom: var(--border-thick);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 10vw, 7rem);
+        line-height: 0.85;
+        letter-spacing: -3px;
+        margin-bottom: 30px;
+      }
+
+      .hero p {
+        font-size: 1.4rem;
+        max-width: 800px;
+        margin: 0 auto 40px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .btn-main {
+        display: inline-block;
+        background: var(--dark);
+        color: var(--white);
+        padding: 25px 50px;
+        font-family: "Unbounded", sans-serif;
+        font-size: 1.2rem;
+        text-decoration: none;
+        border: var(--border-thick);
+        box-shadow: 10px 10px 0px var(--secondary);
+        transition: 0.2s;
+      }
+
+      .btn-main:hover {
+        transform: translate(-5px, -5px);
+        box-shadow: 15px 15px 0px var(--accent);
+      }
+
+      /* Estructura del Curso - Fases */
+      .section-label {
+        background: var(--dark);
+        color: var(--white);
+        display: inline-block;
+        padding: 10px 20px;
+        font-weight: 700;
+        margin-bottom: 40px;
+      }
+
+      .fases-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 0;
+        border: var(--border-thick);
+      }
+
+      .fase-card {
+        padding: 60px 40px;
+        border-right: var(--border-thick);
+      }
+
+      .fase-card:last-child {
+        border-right: none;
+      }
+      .fase-1 {
+        background: var(--white);
+      }
+      .fase-2 {
+        background: var(--secondary);
+        color: var(--white);
+      }
+      .fase-3 {
+        background: var(--accent);
+        color: var(--white);
+      }
+
+      .fase-card h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+      .fase-card ul {
+        padding: 0;
+        list-style: none;
+      }
+      .fase-card li {
+        margin-bottom: 15px;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* El Ebook convertido en Módulos */
+      .modules-section {
+        padding: 100px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .module-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 0;
+        border-bottom: var(--border-thick);
+      }
+
+      .module-row:first-child {
+        border-top: var(--border-thick);
+      }
+
+      .module-info h3 {
+        font-size: 1.5rem;
+      }
+      .module-tag {
+        font-family: "Unbounded", sans-serif;
+        font-size: 0.8rem;
+        background: var(--primary);
+        padding: 5px 10px;
+        border: 2px solid #000;
+      }
+
+      /* Pricing / CTA Final */
+      .offer-zone {
+        background: var(--dark);
+        color: var(--white);
+        padding: 120px 20px;
+        text-align: center;
+        border-top: var(--border-thick);
+      }
+
+      .price-huge {
+        font-size: clamp(5rem, 15vw, 12rem);
+        color: var(--primary);
+        line-height: 1;
+        margin: 40px 0;
+      }
+
+      .incentive-badge {
+        background: var(--white);
+        color: var(--dark);
+        padding: 15px 30px;
+        display: inline-block;
+        font-weight: 900;
+        transform: rotate(-2deg);
+        margin-bottom: 40px;
+      }
+
+      @media (max-width: 768px) {
+        .fases-grid {
+          grid-template-columns: 1fr;
+        }
+        .fase-card {
+          border-right: none;
+          border-bottom: var(--border-thick);
+        }
+        .module-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="marquee">
+      <span
+        >• NO SOLO VAS A LEER EL EBOOK, VAS A EJECUTARLO • MENTORÍAS EN VIVO •
+        CUENTA OPTIMIZADA EN 30 DÍAS • NO SOLO VAS A LEER EL EBOOK, VAS A
+        EJECUTARLO •</span
+      >
+    </div>
+
+    <header class="hero">
+      <h1>TU INSTAGRAM<br />FUNCIONANDO.</h1>
+      <p>
+        Transforma mi metodología en tu propia máquina de ventas. Un programa de
+        30 días donde yo superviso tu ejecución final.
+      </p>
+      <a href="#comprar" class="btn-main">EMPEZAR EJECUCIÓN</a>
+    </header>
+
+    <section class="fases-grid">
+      <div class="fase-card fase-1">
+        <span class="section-label">FASE 01</span>
+        <h2>EL PLAN</h2>
+        <p>
+          Dividimos el ebook en 4 módulos prácticos en video para que no te
+          pierdas en la teoría.
+        </p>
+        <ul>
+          <li>✔ Auditoría de Perfil</li>
+          <li>✔ Cliente Ideal</li>
+          <li>✔ Calendario de Contenidos</li>
+          <li>✔ Ads & Tráfico</li>
+        </ul>
+      </div>
+
+      <div class="fase-card fase-2">
+        <span class="section-label">FASE 02</span>
+        <h2>LA PRUEBA</h2>
+        <p>
+          Es hora de la acción. Al finalizar los videos, entregas tu
+          <strong>Dossier de Ejecución</strong>.
+        </p>
+        <ul>
+          <li>• Tu Bio Optimizada</li>
+          <li>• 1 Reel + 1 Carrusel bajo mi método</li>
+          <li>• Tu Plan de Captación (Ads)</li>
+        </ul>
+      </div>
+
+      <div class="fase-card fase-3">
+        <span class="section-label">FASE 03</span>
+        <h2>EL VIVO</h2>
+        <p>
+          Mentorías de Revisión en Vivo. Selecciono proyectos y los audito
+          frente a todos.
+        </p>
+        <ul>
+          <li>★ 45 min de Feedback Real</li>
+          <li>★ Aprende de errores ajenos</li>
+          <li>★ Certificación de Estratega</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="modules-section">
+      <h2 style="font-size: 3rem; margin-bottom: 50px">
+        CONTENIDO DEL PROGRAMA
+      </h2>
+
+      <div class="module-row">
+        <div class="module-info">
+          <span class="module-tag">Módulo 1</span>
+          <h3>Optimización de Bio y Foto</h3>
+        </div>
+        <p>Auditoría completa de tu primera impresión digital.</p>
+      </div>
+
+      <div class="module-row">
+        <div class="module-info">
+          <span class="module-tag">Módulo 2</span>
+          <h3>Segmentación de Cliente Ideal</h3>
+        </div>
+        <p>No le hables a todos, háblale a quien te va a comprar.</p>
+      </div>
+
+      <div class="module-row">
+        <div class="module-info">
+          <span class="module-tag">Módulo 3</span>
+          <h3>Calendario de Pilares</h3>
+        </div>
+        <p>Basado 100% en la metodología de contenidos de mi ebook.</p>
+      </div>
+
+      <div class="module-row">
+        <div class="module-info">
+          <span class="module-tag">Módulo 4</span>
+          <h3>Estrategia de Ventas y Ads</h3>
+        </div>
+        <p>Cómo llevar tráfico masivo a tu link de venta.</p>
+      </div>
+    </section>
+
+    <section id="comprar" class="offer-zone">
+      <div class="incentive-badge">
+        RECOMPENSA: ALUMNO ESTRELLA DEL MES GANA 1:1 CON ALEJO
+      </div>
+      <h2>INVERSIÓN ÚNICA</h2>
+      <span class="price-huge">$147</span>
+      <p style="font-size: 1.5rem; margin-bottom: 50px">
+        Incluye: Videos + Mentoría Grupal + Dossier de Ejecución + Certificado.
+      </p>
+
+      <a
+        href="https://wa.me/5491168342700?text=Hola%20Alejo!%20Quiero%20inscribirme%20en%20el%20programa%20en%20base%20al%20ebook."
+        class="btn-main"
+        style="background: var(--primary); color: var(--dark)"
+        >RESERVAR POR WHATSAPP</a
+      >
+    </section>
+
+    <footer>ALEJO BELLO MKT // CERTIFICADO DE ESTRATEGA DIGITAL 2026.</footer>
+  </body>
+</html>
